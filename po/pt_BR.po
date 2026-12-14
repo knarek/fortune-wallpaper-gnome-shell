@@ -1,0 +1,27 @@
+# Fortune Wallpaper — tradução pt_BR
+msgid ""
+msgstr ""
+"Project-Id-Version: fortune-wallpaper 1\n"
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Loading fortune…"
+msgstr "Carregando fortune…"
+
+msgid "fortune not found. Install the fortune-mod package."
+msgstr "fortune não encontrado. Instale o pacote fortune-mod."
+
+msgid "Could not run fortune."
+msgstr "Não foi possível executar o fortune."
+
+msgid "Fortune"
+msgstr "Fortune"
+
+msgid "Quotes come from the fortune program (fortune-mod package), shown centered over your wallpaper."
+msgstr "As frases vêm do programa fortune (pacote fortune-mod), exibidas no centro do seu papel de parede."
+
+msgid "Change every (minutes)"
+msgstr "Trocar a cada (minutos)"
+
+msgid "Font size"
+msgstr "Tamanho da fonte"

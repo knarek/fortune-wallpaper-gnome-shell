@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="fortune-wallpaper@koshnarek.com">
+  <schema id="org.gnome.shell.extensions.fortune-wallpaper" path="/org/gnome/shell/extensions/fortune-wallpaper/">
+    <key name="interval-minutes" type="i">
+      <default>5</default>
+      <range min="1" max="1440"/>
+      <summary>Minutes between quotes</summary>
+      <description>How often a new fortune quote is shown, in minutes.</description>
+    </key>
+    <key name="font-size" type="i">
+      <default>18</default>
+      <range min="10" max="72"/>
+      <summary>Font size</summary>
+      <description>Size of the quote text, in pixels.</description>
+    </key>
+  </schema>
+</schemalist>

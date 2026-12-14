@@ -1,0 +1,7 @@
+.fortune-wallpaper-label {
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 400;
+    text-align: center;
+    padding: 24px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.9);
+}

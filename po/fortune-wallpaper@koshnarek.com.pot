@@ -1,0 +1,26 @@
+# Fortune Wallpaper — translation template
+msgid ""
+msgstr ""
+"Project-Id-Version: fortune-wallpaper 1\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Loading fortune…"
+msgstr ""
+
+msgid "fortune not found. Install the fortune-mod package."
+msgstr ""
+
+msgid "Could not run fortune."
+msgstr ""
+
+msgid "Fortune"
+msgstr ""
+
+msgid "Quotes come from the fortune program (fortune-mod package), shown centered over your wallpaper."
+msgstr ""
+
+msgid "Change every (minutes)"
+msgstr ""
+
+msgid "Font size"
+msgstr ""
