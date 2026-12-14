@@ -1,0 +1,88 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version from metadata.json
+        id: version
+        run: |
+          VERSION="$(python3 -c "import json; print(json.load(open('metadata.json'))['version'])")"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Extension version: $VERSION (tag v$VERSION)"
+
+      - name: Create tag (workflow_dispatch only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists, reusing it."
+          else
+            git tag -a "$TAG" -m "Release $TAG"
+            git push origin "$TAG"
+            echo "Created and pushed tag $TAG."
+          fi
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zip libglib2.0-bin nodejs
+          node --version
+          make --version | head -1
+
+      - name: Build the zip
+        run: make pack
+
+      - name: Check the zip
+        run: |
+          make check
+          pip install -q shexli
+          OUTPUT="$(shexli fortune-wallpaper-gnome-shell.zip || true)"
+          echo "$OUTPUT"
+          OTHER="$(echo "$OUTPUT" | grep -E '^EGO-[A-Z]-[0-9]+' | grep -v 'EGO-M-004' || true)"
+          if [ -n "$OTHER" ]; then
+            echo "::error::shexli found issues other than the known EGO-M-004 false positive"
+            exit 1
+          fi
+
+      - name: Upload the zip as a workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: fortune-wallpaper-gnome-shell-${{ steps.version.outputs.tag }}
+          path: fortune-wallpaper-gnome-shell.zip
+          if-no-files-found: error
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          NOTES="Fortune Wallpaper v$VERSION for GNOME Shell 51.
+
+          Upload fortune-wallpaper-gnome-shell.zip at https://extensions.gnome.org/upload"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, re-uploading the zip."
+            gh release upload "$TAG" fortune-wallpaper-gnome-shell.zip --clobber
+          else
+            gh release create "$TAG" fortune-wallpaper-gnome-shell.zip \
+              --title "v$VERSION" --notes "$NOTES"
+          fi
